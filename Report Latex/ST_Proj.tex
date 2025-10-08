@@ -1,0 +1,48 @@
+\documentclass[14pt, a4paper]{article}
+\usepackage{fancyhdr}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumerate}
+\usepackage{fancyvrb}
+\usepackage{comment}
+
+
+\title{\vspace{-50pt} \begin{huge}\textbf{Two Link Manipulator}\end{huge} \\ Team marks\_dedo\_pls \vspace{-7pt}}
+\author{Vedant Zope, Kavya Pandey, Siddharth Sinha, \\Advaith Sudharshan, Sricharan Vinoth Kumar \vspace{5pt}}
+\date{}
+
+\linespread{1.5}
+\setlength{\parindent}{0pt}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{Left Header Title}
+\rhead{Right Header Title} %use \thesection to get current section number and \
+\cfoot{\thepage}
+
+\graphicspath{{media/}}
+
+\begin{document}
+
+\maketitle
+\vspace{-20pt}
+
+\section{Abstract}
+In this project, we design a two-link robot manipulator with a double pendelum structure, modelled using equations of motion derived using Lagrangian mechanics. The equations of motion are derived via the Euler-Lagrange Equation and then transformed into a State-Space Model of first order ODEs.
+Then we implement a control system to the double pendelum structure, based on Proportional (P) Control, Proportional Derivative (PD) Control, Proportional Integral (PI) and finally Proportional Integral Derivative (PID) Control, for the joints of the double pendelum.
+The effect of the different control systems are then studied and compared via simulations on Simulink and MATLAB. The results show that the PID control system shows superior performance than the P, PI and PD control systems.
+
+\section{Introduction}
+The double pendelum system is a non-linear, complex system, making Newtonian analysis difficult. However, using the concept of Lagrangian mechanics, the equations of motion of the system can be derived. The equations of motion can then be converted into a system of first order ODEs, which can be later used to understand how the double pendelum based two-link manipulator works.
+
+\section{Two-Link Manipulator Dynamics}
+
+\end{document}
