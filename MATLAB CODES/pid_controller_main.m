@@ -31,7 +31,7 @@ IC = [x10 x20 q10 q20 q1dot0 q2dot0];
 options = odeset('RelTol', 1e-3, 'AbsTol', 1e-6);
 
 %% Run Simulation
-[time, state_values] = ode45(@(t,s) pidConV(t, s, q1_fin, q2_fin, m1, m2, l1, l2, g, kp1, kp2, kd1, kd2, ki1, ki2),tspan, IC, options);
+[time, state_values] = ode45(@(t,s) pid_controller(t, s, q1_fin, q2_fin, m1, m2, l1, l2, g, kp1, kp2, kd1, kd2, ki1, ki2),tspan, IC, options);
 
 %% Extract Joint Angles
 q1 = state_values(:, 3);
@@ -74,3 +74,4 @@ title('Error in q2 (PID Control)');
 grid on;
 
 sgtitle('Joint Angle Errors vs Time (PID Control)');
+
