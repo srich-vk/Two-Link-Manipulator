@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.10.7)  9 OCT 2025 20:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.10.7)  9 OCT 2025 21:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -635,7 +635,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 598.
 
-<pcon/pControl.png, id=394, 871.45575pt x 429.40425pt>
+<pcon/pControl.png, id=395, 871.45575pt x 429.40425pt>
 File: pcon/pControl.png Graphic file (type png)
 <use pcon/pControl.png>
 Package pdftex.def Info: pcon/pControl.png  used on input line 610.
@@ -648,7 +648,7 @@ LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <8> not available
 
 
 [12 <./pcon/pControl.png>]
-<pcon/IMG-20251009-WA0010.jpg, id=448, 702.625pt x 567.11874pt>
+<pcon/IMG-20251009-WA0010.jpg, id=449, 702.625pt x 567.11874pt>
 File: pcon/IMG-20251009-WA0010.jpg Graphic file (type jpg)
 <use pcon/IMG-20251009-WA0010.jpg>
 Package pdftex.def Info: pcon/IMG-20251009-WA0010.jpg  used on input line 676.
@@ -656,7 +656,7 @@ Package pdftex.def Info: pcon/IMG-20251009-WA0010.jpg  used on input line 676.
 
 
 [13 <./pcon/IMG-20251009-WA0010.jpg>]
-<pcon/IMG-20251009-WA0006.jpg, id=457, 714.67pt x 534.99875pt>
+<pcon/IMG-20251009-WA0006.jpg, id=458, 714.67pt x 534.99875pt>
 File: pcon/IMG-20251009-WA0006.jpg Graphic file (type jpg)
 <use pcon/IMG-20251009-WA0006.jpg>
 Package pdftex.def Info: pcon/IMG-20251009-WA0006.jpg  used on input line 692.
@@ -664,7 +664,7 @@ Package pdftex.def Info: pcon/IMG-20251009-WA0006.jpg  used on input line 692.
 
 
 [14 <./pcon/IMG-20251009-WA0006.jpg>]
-<pcon/IMG-20251009-WA0007.jpg, id=463, 708.6475pt x 560.0925pt>
+<pcon/IMG-20251009-WA0007.jpg, id=464, 708.6475pt x 560.0925pt>
 File: pcon/IMG-20251009-WA0007.jpg Graphic file (type jpg)
 <use pcon/IMG-20251009-WA0007.jpg>
 Package pdftex.def Info: pcon/IMG-20251009-WA0007.jpg  used on input line 708.
@@ -672,12 +672,12 @@ Package pdftex.def Info: pcon/IMG-20251009-WA0007.jpg  used on input line 708.
 
 
 [15 <./pcon/IMG-20251009-WA0007.jpg>]
-<pcon/IMG-20251009-WA0009.jpg, id=469, 1606.0pt x 998.73125pt>
+<pcon/IMG-20251009-WA0009.jpg, id=470, 1606.0pt x 998.73125pt>
 File: pcon/IMG-20251009-WA0009.jpg Graphic file (type jpg)
 <use pcon/IMG-20251009-WA0009.jpg>
 Package pdftex.def Info: pcon/IMG-20251009-WA0009.jpg  used on input line 724.
 (pdftex.def)             Requested size: 341.43437pt x 212.33044pt.
-<pcon/IMG-20251009-WA0008.jpg, id=470, 1606.0pt x 996.72375pt>
+<pcon/IMG-20251009-WA0008.jpg, id=471, 1606.0pt x 996.72375pt>
 File: pcon/IMG-20251009-WA0008.jpg Graphic file (type jpg)
 <use pcon/IMG-20251009-WA0008.jpg>
 Package pdftex.def Info: pcon/IMG-20251009-WA0008.jpg  used on input line 739.
@@ -695,7 +695,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 756.
 
-<pipi/piControl.png, id=481, 791.95876pt x 436.63126pt>
+<pipi/piControl.png, id=482, 791.95876pt x 436.63126pt>
 File: pipi/piControl.png Graphic file (type png)
 <use pipi/piControl.png>
 Package pdftex.def Info: pipi/piControl.png  used on input line 769.
@@ -703,7 +703,7 @@ Package pdftex.def Info: pipi/piControl.png  used on input line 769.
 
 
 [18 <./pipi/piControl.png>]
-<pipi/IMG-20251009-WA0013.jpg, id=495, 714.67pt x 562.1pt>
+<pipi/IMG-20251009-WA0013.jpg, id=496, 714.67pt x 562.1pt>
 File: pipi/IMG-20251009-WA0013.jpg Graphic file (type jpg)
 <use pipi/IMG-20251009-WA0013.jpg>
 Package pdftex.def Info: pipi/IMG-20251009-WA0013.jpg  used on input line 829.
@@ -711,7 +711,7 @@ Package pdftex.def Info: pipi/IMG-20251009-WA0013.jpg  used on input line 829.
 
 
 [19]
-<pipi/IMG-20251009-WA0017.jpg, id=521, 707.64375pt x 566.115pt>
+<pipi/IMG-20251009-WA0017.jpg, id=522, 707.64375pt x 566.115pt>
 File: pipi/IMG-20251009-WA0017.jpg Graphic file (type jpg)
 <use pipi/IMG-20251009-WA0017.jpg>
 Package pdftex.def Info: pipi/IMG-20251009-WA0017.jpg  used on input line 844.
@@ -719,7 +719,7 @@ Package pdftex.def Info: pipi/IMG-20251009-WA0017.jpg  used on input line 844.
 
 
 [20 <./pipi/IMG-20251009-WA0013.jpg>]
-<pipi/IMG-20251009-WA0016.jpg, id=527, 701.62125pt x 561.09625pt>
+<pipi/IMG-20251009-WA0016.jpg, id=528, 701.62125pt x 561.09625pt>
 File: pipi/IMG-20251009-WA0016.jpg Graphic file (type jpg)
 <use pipi/IMG-20251009-WA0016.jpg>
 Package pdftex.def Info: pipi/IMG-20251009-WA0016.jpg  used on input line 858.
@@ -727,7 +727,7 @@ Package pdftex.def Info: pipi/IMG-20251009-WA0016.jpg  used on input line 858.
 
 
 [21 <./pipi/IMG-20251009-WA0017.jpg>]
-<pipi/IMG-20251009-WA0014.jpg, id=533, 702.625pt x 563.10374pt>
+<pipi/IMG-20251009-WA0014.jpg, id=534, 702.625pt x 563.10374pt>
 File: pipi/IMG-20251009-WA0014.jpg Graphic file (type jpg)
 <use pipi/IMG-20251009-WA0014.jpg>
 Package pdftex.def Info: pipi/IMG-20251009-WA0014.jpg  used on input line 872.
@@ -735,7 +735,7 @@ Package pdftex.def Info: pipi/IMG-20251009-WA0014.jpg  used on input line 872.
 
 
 [22 <./pipi/IMG-20251009-WA0016.jpg>]
-<pipi/IMG-20251009-WA0015.jpg, id=539, 697.60625pt x 568.1225pt>
+<pipi/IMG-20251009-WA0015.jpg, id=540, 697.60625pt x 568.1225pt>
 File: pipi/IMG-20251009-WA0015.jpg Graphic file (type jpg)
 <use pipi/IMG-20251009-WA0015.jpg>
 Package pdftex.def Info: pipi/IMG-20251009-WA0015.jpg  used on input line 885.
@@ -753,7 +753,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 901.
 
-<pddp/pdControl.png, id=550, 807.015pt x 437.83575pt>
+<pddp/pdControl.png, id=551, 807.015pt x 437.83575pt>
 File: pddp/pdControl.png Graphic file (type png)
 <use pddp/pdControl.png>
 Package pdftex.def Info: pddp/pdControl.png  used on input line 913.
@@ -761,7 +761,7 @@ Package pdftex.def Info: pddp/pdControl.png  used on input line 913.
 
 
 [25 <./pddp/pdControl.png>]
-<pddp/IMG-20251009-WA0020.jpg, id=564, 707.64375pt x 565.11125pt>
+<pddp/IMG-20251009-WA0020.jpg, id=565, 707.64375pt x 565.11125pt>
 File: pddp/IMG-20251009-WA0020.jpg Graphic file (type jpg)
 <use pddp/IMG-20251009-WA0020.jpg>
 Package pdftex.def Info: pddp/IMG-20251009-WA0020.jpg  used on input line 971.
@@ -769,7 +769,7 @@ Package pdftex.def Info: pddp/IMG-20251009-WA0020.jpg  used on input line 971.
 
 
 [26]
-<pddp/IMG-20251009-WA0024.jpg, id=591, 704.6325pt x 568.1225pt>
+<pddp/IMG-20251009-WA0024.jpg, id=592, 704.6325pt x 568.1225pt>
 File: pddp/IMG-20251009-WA0024.jpg Graphic file (type jpg)
 <use pddp/IMG-20251009-WA0024.jpg>
 Package pdftex.def Info: pddp/IMG-20251009-WA0024.jpg  used on input line 986.
@@ -777,7 +777,7 @@ Package pdftex.def Info: pddp/IMG-20251009-WA0024.jpg  used on input line 986.
 
 
 [27 <./pddp/IMG-20251009-WA0020.jpg>]
-<pddp/IMG-20251009-WA0023.jpg, id=597, 700.6175pt x 562.1pt>
+<pddp/IMG-20251009-WA0023.jpg, id=598, 700.6175pt x 562.1pt>
 File: pddp/IMG-20251009-WA0023.jpg Graphic file (type jpg)
 <use pddp/IMG-20251009-WA0023.jpg>
 Package pdftex.def Info: pddp/IMG-20251009-WA0023.jpg  used on input line 1000.
@@ -785,7 +785,7 @@ Package pdftex.def Info: pddp/IMG-20251009-WA0023.jpg  used on input line 1000.
 
 
 [28 <./pddp/IMG-20251009-WA0024.jpg>]
-<pddp/IMG-20251009-WA0021.jpg, id=603, 705.63625pt x 567.11874pt>
+<pddp/IMG-20251009-WA0021.jpg, id=604, 705.63625pt x 567.11874pt>
 File: pddp/IMG-20251009-WA0021.jpg Graphic file (type jpg)
 <use pddp/IMG-20251009-WA0021.jpg>
 Package pdftex.def Info: pddp/IMG-20251009-WA0021.jpg  used on input line 1014.
@@ -793,7 +793,7 @@ Package pdftex.def Info: pddp/IMG-20251009-WA0021.jpg  used on input line 1014.
 
 
 [29 <./pddp/IMG-20251009-WA0023.jpg>]
-<pddp/IMG-20251009-WA0022.jpg, id=609, 711.65875pt x 569.12625pt>
+<pddp/IMG-20251009-WA0022.jpg, id=610, 711.65875pt x 569.12625pt>
 File: pddp/IMG-20251009-WA0022.jpg Graphic file (type jpg)
 <use pddp/IMG-20251009-WA0022.jpg>
 Package pdftex.def Info: pddp/IMG-20251009-WA0022.jpg  used on input line 1027.
@@ -808,7 +808,7 @@ Overfull \hbox (3.30283pt too wide) in paragraph at lines 1042--1043
 
 
 [31 <./pddp/IMG-20251009-WA0022.jpg>]
-<pid/pidControl.png, id=621, 687.16725pt x 437.2335pt>
+<pid/pidControl.png, id=622, 687.16725pt x 437.2335pt>
 File: pid/pidControl.png Graphic file (type png)
 <use pid/pidControl.png>
 Package pdftex.def Info: pid/pidControl.png  used on input line 1047.
@@ -816,7 +816,7 @@ Package pdftex.def Info: pid/pidControl.png  used on input line 1047.
 
 
 [32 <./pid/pidControl.png>]
-<pid/IMG-20251009-WA0027.jpg, id=645, 702.625pt x 564.1075pt>
+<pid/IMG-20251009-WA0027.jpg, id=646, 702.625pt x 564.1075pt>
 File: pid/IMG-20251009-WA0027.jpg Graphic file (type jpg)
 <use pid/IMG-20251009-WA0027.jpg>
 Package pdftex.def Info: pid/IMG-20251009-WA0027.jpg  used on input line 1108.
@@ -824,7 +824,7 @@ Package pdftex.def Info: pid/IMG-20251009-WA0027.jpg  used on input line 1108.
 
 
 [33]
-<pid/IMG-20251009-WA0029.jpg, id=660, 712.6625pt x 565.11125pt>
+<pid/IMG-20251009-WA0029.jpg, id=661, 712.6625pt x 565.11125pt>
 File: pid/IMG-20251009-WA0029.jpg Graphic file (type jpg)
 <use pid/IMG-20251009-WA0029.jpg>
 Package pdftex.def Info: pid/IMG-20251009-WA0029.jpg  used on input line 1123.
@@ -832,7 +832,7 @@ Package pdftex.def Info: pid/IMG-20251009-WA0029.jpg  used on input line 1123.
 
 
 [34 <./pid/IMG-20251009-WA0027.jpg>]
-<pid/IMG-20251009-WA0025.jpg, id=667, 701.62125pt x 569.12625pt>
+<pid/IMG-20251009-WA0025.jpg, id=668, 701.62125pt x 569.12625pt>
 File: pid/IMG-20251009-WA0025.jpg Graphic file (type jpg)
 <use pid/IMG-20251009-WA0025.jpg>
 Package pdftex.def Info: pid/IMG-20251009-WA0025.jpg  used on input line 1137.
@@ -844,7 +844,7 @@ Overfull \hbox (8.22658pt too wide) in paragraph at lines 1143--1144
 []\OT1/cmr/bx/n/12 Dynamic Re-sponse: \OT1/cmr/m/n/12 The torque pro-file is very sim-i-lar to the PD con-troller's|a
  []
 
-<pid/IMG-20251009-WA0028.jpg, id=673, 702.625pt x 564.1075pt>
+<pid/IMG-20251009-WA0028.jpg, id=674, 702.625pt x 564.1075pt>
 File: pid/IMG-20251009-WA0028.jpg Graphic file (type jpg)
 <use pid/IMG-20251009-WA0028.jpg>
 Package pdftex.def Info: pid/IMG-20251009-WA0028.jpg  used on input line 1151.
@@ -852,7 +852,7 @@ Package pdftex.def Info: pid/IMG-20251009-WA0028.jpg  used on input line 1151.
 
 
 [36 <./pid/IMG-20251009-WA0025.jpg>]
-<pid/IMG-20251009-WA0026.jpg, id=679, 705.63625pt x 569.12625pt>
+<pid/IMG-20251009-WA0026.jpg, id=680, 705.63625pt x 569.12625pt>
 File: pid/IMG-20251009-WA0026.jpg Graphic file (type jpg)
 <use pid/IMG-20251009-WA0026.jpg>
 Package pdftex.def Info: pid/IMG-20251009-WA0026.jpg  used on input line 1164.
@@ -874,18 +874,18 @@ Package rerunfilecheck Info: File `ST_Proj.out' has not changed.
 (rerunfilecheck)             Checksum: 34F1A49B153D9A3ED5E0F19C9C9B4419;13474.
  ) 
 Here is how much of TeX's memory you used:
- 15466 strings out of 475171
- 229974 string characters out of 5767095
+ 15468 strings out of 475171
+ 229995 string characters out of 5767095
  1008686 words of memory out of 5000000
- 37943 multiletter control sequences out of 15000+600000
- 573394 words of font info for 90 fonts, out of 8000000 for 9000
+ 37944 multiletter control sequences out of 15000+600000
+ 573741 words of font info for 91 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,23n,86p,824b,2712s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on ST_Proj.pdf (38 pages, 1604268 bytes).
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
+Output written on ST_Proj.pdf (38 pages, 1616137 bytes).
 PDF statistics:
- 846 PDF objects out of 1000 (max. 8388607)
- 730 compressed objects within 8 object streams
+ 851 PDF objects out of 1000 (max. 8388607)
+ 733 compressed objects within 8 object streams
  315 named destinations out of 1000 (max. 500000)
  649 words of extra memory for PDF output out of 10000 (max. 10000000)
 
