@@ -162,14 +162,30 @@ The equations for \(\tau_1\) and \(\tau_2\) make up the equations of motion of t
     \end{bmatrix}
     \\&+
     \begin{bmatrix}
-    (m_1 + m_2)gL_1\cos(\theta_1)\\m_2gL_2\cos(\theta_2)
+    (m_1 + m_2)gL_1\cos\theta_1\\m_2gL_2\cos\theta_2
     \end{bmatrix}
     \\[7pt]\implies \bm{\tau} &= \bm{M(\theta)\cdot\ddot{\theta}} + \bm{C(\theta,\dot{\theta})\cdot\dot{\theta}} + \bm{G(\theta)}
     \end{split}
 \end{equation}
 Where,
 \begin{equation}
-    \bm{M(\theta)}
+    \begin{split}
+    \bm{M(\theta)}&=
+    \begin{bmatrix}
+    (m_1 + m_2)L_1^2 & m_2L_1L_2\cos(\theta_1-\theta_2)\\
+    m_2L_1L_2\cos(\theta_1-\theta_2) & m_2L_2^2
+    \end{bmatrix}\text{, termed as the \textbf{Inertia Matrix}}
+    \\\bm{C(\theta, \dot{\theta})}&=
+    \begin{bmatrix}
+    0 & m_2L_1L_2\dot{\theta_2}\sin(\theta_1-\theta_2)\\
+    -m_2L_1L_2\dot{\theta_1}\sin(\theta_1-\theta_2) & 0
+    \end{bmatrix}\text{, termed as the \textbf{Coriolis Matrix}}
+    \\\bm{G(\theta)}&=
+    \begin{bmatrix}
+    (m_1+m_2)gL_1\cos\theta_1\\
+    m_2gL_2\cos\theta_2
+    \end{bmatrix}\text{, termed as the \textbf{Gravity Vector}}
+    \end{split}
 \end{equation}
 
 \section{Transformation to Relative Joint Angles}
@@ -301,5 +317,218 @@ Factoring the matrices to match standard form, the complete equations of motion 
     \\[7pt]\implies \bm{\tau} &= \bm{M(q)\cdot\ddot{q}} + \bm{C(q,\dot{q})\cdot\dot{q}} + \bm{G(q)}
     \end{split}
 \end{equation}
+Where,
+\begin{equation}
+    \begin{split}
+    \bm{M(q)}&=
+    \begin{bmatrix}
+    (m_1+m_2)l_1^2+m_2l_2(l_2+2l_1\cos q_2) & m_2l_2(l_2+l_1\cos q_2)\\
+    m_2l_2(l_2+l_1\cos q_2) & m_2l_2^2
+    \end{bmatrix}\text{, the \textbf{Inertia} Matrix}
+    \\\bm{C(q,\dot{q})} &=
+    \begin{bmatrix}
+    -m_2l_1l_2\sin q_2\cdot\dot{q}_2 & -m_2l_1l_2\sin q_2(\dot{q}_1+\dot{q}_2)\\
+    m_2l_1l_2\sin q_2\cdot\dot{q}_1 & 0
+    \end{bmatrix}\text{, the \textbf{Coriolis} Matrix}
+    \\\bm{G(q)} &=
+    \begin{bmatrix}
+    m_1l_1g\cos q_1+m_2g(l_2\cos(q_1+q_2)+l_1\cos q_1)\\
+    m_2gl_2\cos(q_1+q_2)
+    \end{bmatrix}\text{, the \textbf{Gravity} Vector}
+    \end{split}
+\end{equation}
+
+\section{State-Space Representation}
+The equations of motion derived in the previous sections are second-order ODEs. For simulation and control design purposes, it is convenient to convert these into a state-space representation consisting of first-order ODEs, in order to easily analyze the effects of P, PI, PD and PID control systems.
+
+\subsection{Definition of State Variables}
+We define the state vector \(\bm{x}\) as:
+\begin{equation}
+    \bm{x} = \begin{bmatrix}
+    x_1\\x_2\\x_3\\x_4
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    q_1\\\dot{q}_1\\q_2\\\dot{q}_2
+    \end{bmatrix}
+\end{equation}
+
+Where \(x_1\) and \(x_3\) represent the joint positions, and \(x_2\) and \(x_4\) represent the joint velocities. This choice of state variables allows us to represent the system dynamics as a set of four first-order differential equations.
+
+\subsection{Deriving the State Equations}
+From the definition of state variables, we immediately have:
+\begin{equation}
+    \begin{split}
+    \dot{x}_1 &= x_2\\
+    \dot{x}_3 &= x_4
+    \end{split}
+\end{equation}
+
+To find \(\dot{x}_2\) and \(\dot{x}_4\), we need to solve for the accelerations \(\ddot{q}_1\) and \(\ddot{q}_2\) from the equation of motion:
+\begin{equation}
+    \bm{M(q)}\ddot{\bm{q}} = \bm{\tau} - \bm{C(q,\dot{q})\cdot\dot{q}} - \bm{G(q)}
+\end{equation}
+
+Therefore:
+\begin{equation}
+    \begin{bmatrix}
+    \ddot{q}_1\\\ddot{q}_2
+    \end{bmatrix}
+    = \bm{M(q)}^{-1}\left[\bm{\tau} - \bm{C(q,\dot{q})\cdot\dot{q}} - \bm{G(q)}\right]
+\end{equation}
+
+Since \(\ddot{q}_1 = \dot{x}_2\) and \(\ddot{q}_2 = \dot{x}_4\), we can write:
+\begin{equation}
+    \begin{bmatrix}
+    \dot{x}_2\\\dot{x}_4
+    \end{bmatrix}
+    = \bm{M}(x_1, x_3)^{-1}\left[\bm{\tau} - \bm{C}(x_1, x_2, x_3, x_4) - \bm{G}(x_1, x_3)\right]
+\end{equation}
+
+\subsection{Complete State-Space Form}
+Combining all the equations, the complete state-space representation is:
+\begin{equation}
+    \dot{\bm{x}} = \bm{f}(\bm{x}, \bm{\tau})
+\end{equation}
+
+Where:
+\begin{equation}
+    \dot{\bm{x}} = \begin{bmatrix}
+    \dot{x}_1\\\dot{x}_2\\\dot{x}_3\\\dot{x}_4
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    x_2\\
+    [\bm{M}^{-1}(\bm{\tau} - \bm{C}\cdot\dot{\bm{q}} - \bm{G})]_1\\
+    x_4\\
+    [\bm{M}^{-1}(\bm{\tau} - \bm{C}\cdot\dot{\bm{q}} - \bm{G})]_2
+    \end{bmatrix}
+\end{equation}
+
+Here, the subscripts 1 and 2 denote the first and second components of the vector respectively.
+
+\subsection{Inertia Matrix Inverse}
+To compute the accelerations, we need the inverse of the inertia matrix. For our 2×2 inertia matrix:
+\begin{equation}
+    \bm{M}(q) = \begin{bmatrix}
+    M_{11} & M_{12}\\
+    M_{21} & M_{22}
+    \end{bmatrix}
+\end{equation}
+
+The inverse is:
+\begin{equation}
+    \bm{M}^{-1}(q) = \frac{1}{\det(\bm{M})} \begin{bmatrix}
+    M_{22} & -M_{12}\\
+    -M_{21} & M_{11}
+    \end{bmatrix}
+\end{equation}
+
+Where the determinant is:
+\begin{equation}
+    \det(\bm{M}) = M_{11}M_{22} - M_{12}M_{21}
+\end{equation}
+
+Substituting the expressions from equation (4.27):
+\begin{equation}
+    \begin{split}
+    M_{11} &= (m_1+m_2)l_1^2+m_2l_2(l_2+2l_1\cos q_2)\\
+    M_{12} &= M_{21} = m_2l_2(l_2+l_1\cos q_2)\\
+    M_{22} &= m_2l_2^2
+    \end{split}
+\end{equation}
+
+
+The resulting state-space model is a non-linear system, due to the trignometric functions and the dependence of \(\bm{M}^{-1}\) on the state variables, making it harder to implement the system via traditional methods. Using techniques like feedback control, the given system can be implemented, as seen in the next section.
+
+\section{Control System Design}
+To control the two-link manipulator and achieve our desired position of the two-link system, we implement various control system strategies based on feedback control. The control objective is to minimize the error between the desired joint angles and the actual joint angles.
+\subsection{Error Definition}
+For each joint \(i\), we define the tracking error as:
+\begin{equation}
+    e_i(t) = q_{i,\text{desired}}(t) - q_i(t)
+\end{equation}
+
+where \(q_{i,\text{desired}}(t)\) is the desired joint angle and \(q_i(t)\) is the actual joint angle. The control torque \(\tau_i\) is designed to drive this error to zero.
+
+\subsection{Proportional (P) Control}
+The control torque is directly proportional to the error, as below:
+\begin{equation}
+    \tau_i(t) = K_{p,i} \cdot e_i(t)
+\end{equation}
+
+where \(K_{p,i}\) is the proportional gain for joint \(i\). This controller provides immediate corrective action proportional to the magnitude of the error. However, P control alone typically results in steady-state error, as the controller requires a non-zero error to generate a control output.
+
+Such a control system is easy to implement and gives fast response for large errors. But the steady state error may be a deal-breaker in some cases since the disturbances can not be removed completely. Also oscillations can occur if the gain is too high.
+
+\subsection{Proportional-Integral (PI) Control}
+To eliminate steady-state error, we add an integral term that accumulates the error over time:
+\begin{equation}
+    \tau_i(t) = K_{p,i} \cdot e_i(t) + K_{i,i} \int_0^t e_i(\tau) \, d\tau
+\end{equation}
+
+where \(K_{i,i}\) is the integral gain for joint \(i\). The integral term grows when there is a persistent error, providing additional control action to eliminate offset.
+
+A PI control scheme does not have any steady state error and is more resilient to disturbances than a proportional control system. But it has a slower response and has a tendency to overshoot.
+
+\subsection{Proportional-Derivative (PD) Control}
+Adding a derivative term provides damping and anticipates future error based on the rate of change:
+\begin{equation}
+    \tau_i(t) = K_{p,i} \cdot e_i(t) + K_{d,i} \cdot \frac{de_i(t)}{dt}
+\end{equation}
+
+where \(K_{d,i}\) is the derivative gain for joint \(i\). Since \(\frac{de_i(t)}{dt} = \dot{q}_{i,\text{desired}}(t) - \dot{q}_i(t)\), this can also be written as:
+\begin{equation}
+    \tau_i(t) = K_{p,i} \cdot e_i(t) + K_{d,i} \cdot (\dot{q}_{i,\text{desired}}(t) - \dot{q}_i(t))
+\end{equation}
+
+The derivative term acts as a damper, reducing oscillations and overshoot. This also gives a faster settling time to the system. But steady state error is not eliminated and the control system is sensitive to high frequency disturbances.
+
+\subsection{Proportional-Integral-Derivative (PID) Control}
+The complete PID controller combines all three terms to achieve fast response, zero steady-state error, and good damping:
+\begin{equation}
+    \tau_i(t) = K_{p,i} \cdot e_i(t) + K_{i,i} \int_0^t e_i(\tau) \, d\tau + K_{d,i} \cdot \frac{de_i(t)}{dt}
+\end{equation}
+
+This can be expanded as:
+\begin{equation}
+    \tau_i(t) = K_{p,i}(q_{i,\text{desired}} - q_i) + K_{i,i}\int_0^t (q_{i,\text{desired}} - q_i)\,d\tau + K_{d,i}(\dot{q}_{i,\text{desired}} - \dot{q}_i)
+\end{equation}
+
+For the two-link manipulator, the complete control law for both joints is:
+\begin{equation}
+    \begin{bmatrix}
+    \tau_1\\\tau_2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    K_{p,1} & 0\\
+    0 & K_{p,2}
+    \end{bmatrix}
+    \begin{bmatrix}
+    e_1\\e_2
+    \end{bmatrix}
+    +
+    \begin{bmatrix}
+    K_{i,1} & 0\\
+    0 & K_{i,2}
+    \end{bmatrix}
+    \begin{bmatrix}
+    \int_0^t e_1\,d\tau\\
+    \int_0^t e_2\,d\tau
+    \end{bmatrix}
+    +
+    \begin{bmatrix}
+    K_{d,1} & 0\\
+    0 & K_{d,2}
+    \end{bmatrix}
+    \begin{bmatrix}
+    \dot{e}_1\\
+    \dot{e}_2
+    \end{bmatrix}
+\end{equation}
+
+A PID Control System combines the advantages of all the above scheme, giving us zero steady state error (Integral), fast response to large errors (Proportional) and reduced overshoot and oscillations (Derivative), giving us a superior performance. However, such a PID control system is harder to implement and tuning is required to get the gain values, since the optimal values for \(K_p, K_d\) and \(K_i\), depend on system parameters (masses, lengths) and performance requirements (rise time, overshoot, settling time).
+
 
 \end{document}

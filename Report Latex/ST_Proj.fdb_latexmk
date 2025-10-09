@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1760011913.96493 "/home/srich/Desktop/Two-Link-Manipulator/Report Latex/ST_Proj.tex" "ST_Proj.pdf" "ST_Proj" 1760011914.22382 0
-  "/home/srich/Desktop/Two-Link-Manipulator/Report Latex/ST_Proj.tex" 1760011913.53632 13345 13ba0c9322599a4d775ac9355a18d25a ""
+["pdflatex"] 1760016440.1133 "/home/srich/Desktop/Two-Link-Manipulator/Report Latex/ST_Proj.tex" "ST_Proj.pdf" "ST_Proj" 1760016440.41292 0
+  "/home/srich/Desktop/Two-Link-Manipulator/Report Latex/ST_Proj.tex" 1760016439.95146 22617 45de09d4b0d2cb0e48ac036c556c9194 ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1755987285 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1755987285 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1755987285 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
@@ -34,6 +34,7 @@
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1755987285 32080 340ef9bf63678554ee606688e7b5339d ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1755987285 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb" 1755987285 36741 fa121aac0049305630cf160b86157ee4 ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1755987285 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1755987285 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1755987285 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1755987285 35752 024fb6c41858982481f6968b5fc26508 ""
@@ -41,6 +42,7 @@
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb" 1755987285 32362 179c33bbf43f19adbb3825bb4e36e57a ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1755987285 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1755987285 32569 5e5ddc8df908dea60932f3c484a54c0d ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1755987285 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb" 1755987285 136101 f533469f523533d38317ab5729d00c8a ""
   "/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1755987285 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/share/texmf-dist/tex/generic/iftex/iftex.sty" 1755987285 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
@@ -83,8 +85,8 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1755987285 42087 b0f9697c952c8f5a8eede4134282cb0d ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1759835343 5311557 9da84c45f5b388655502706482323571 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1759835324 2008244 12e13f495beb5231ec713bc6406511fd ""
-  "ST_Proj.aux" 1760011914.19441 1430 ca7a3a99a4fcb9a8ea03b70b2588f996 "pdflatex"
-  "ST_Proj.tex" 1760011913.53632 13345 13ba0c9322599a4d775ac9355a18d25a ""
+  "ST_Proj.aux" 1760016440.38042 2751 c89446fbfe2c9c0464923c997d8adb85 "pdflatex"
+  "ST_Proj.tex" 1760016439.95146 22617 45de09d4b0d2cb0e48ac036c556c9194 ""
   (generated)
   "ST_Proj.aux"
   "ST_Proj.log"
