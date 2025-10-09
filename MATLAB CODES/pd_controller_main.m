@@ -19,8 +19,8 @@ q1_fin = 0;
 q2_fin = 0;
 
 %% PD Controller Gains
-kp1 = 200;  kd1 = 200;
-kp2 = 300;  kd2 = 300;
+kp1 = 10;  kd1 = 10;
+kp2 = 6;  kd2 = 6;
 
 %% Simulation Setup
 tspan = [t0 tf];
@@ -73,3 +73,4 @@ title('Error in q2 (PD Control)');
 grid on;
 
 sgtitle('Joint Angle Errors vs Time (PD Control)');
+
