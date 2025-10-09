@@ -21,8 +21,8 @@ q1_fin = 0;
 q2_fin = 0;
 
 %% PI Controller Gains
-kp1 = 200;  ki1 = 3;
-kp2 = 300;  ki2 = 3;
+kp1 = 10;  ki1 = 2;
+kp2 = 6;  ki2 = 1;
 
 %% Simulation Setup
 tspan = [t0 tf];
@@ -76,3 +76,4 @@ title('Error in q2 (PI Control)');
 grid on;
 
 sgtitle('Joint Angle Errors vs Time (PI Control)');
+
