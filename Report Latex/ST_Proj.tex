@@ -56,6 +56,7 @@ The double pendelum system is a non-linear, complex system, making Newtonian ana
 The system consists of 2 masses \(m_1\) and \(m_2\) connected by weightless bars of length \(l_1\), from the pivot to \(m_1\), and \(l_2\) from \(m_1\) to \(m_2\).
 Let \(\theta_1\) and \(\theta_2\) represent the angle of the first bar about the origin and the second bar about \(m_1\) respectively.
 
+\subsection{Formation of Generalized coordinates}
 Let \((x_1, y_1)\) and \((x_2, y_2)\) be the positions of \(m_1\) and \(m_2\), then we can say that,
 \begin{eqnarray}
     x_1 = L_1\cos\theta_1 &&\ y_1 = L_2\sin\theta_1\\
@@ -70,6 +71,8 @@ Where,
     \dot{x_1} = -L_1\dot{\theta_1}\sin\theta_1 && \dot{y_1} = L_1\dot{\theta_1}\cos\theta_1\\
     \dot{x_2} = -L_2\dot{\theta_2}\sin\theta_2-L_1\dot{\theta_1}\sin\theta_1 && \dot{y_1} = L_2\dot{\theta_2}\cos\theta_2 + L_1\dot{\theta_1}\cos\theta_1
 \end{eqnarray}
+Therefore, \(\theta_1\) and \(\theta_2\) are now the generalized coordinates of our system, and can be used to study its behaviour through Lagrangian mechanics.
+\subsection{Formulation of the Lagrangian Equation}
 The Total Kinetic Energy of the system is,
 \begin{equation}
     \begin{split}
@@ -95,6 +98,7 @@ The Lagrangian of the system will be,
     \\ &\ \ - m_1gL_1\sin\theta_1 - m_2g(L_1\sin\theta_1 + L_2\sin\theta_2)
     \end{split}
 \end{equation}
+\subsection{Evaulation of the Torques through the Lagrangian Equation}
 The Euler-Lagrangian Equation is given as,
 \begin{equation}
     \frac{d}{dt}\left[\frac{\partial L}{\partial \dot{\theta_i}}\right] - \frac{\partial L}{\partial \theta_i} = \tau_i\ \ \ ,i \in {1,2}
@@ -163,9 +167,13 @@ The equations for \(\tau_1\) and \(\tau_2\) make up the equations of motion of t
     \\[7pt]\implies \bm{\tau} &= \bm{M(\theta)\cdot\ddot{\theta}} + \bm{C(\theta,\dot{\theta})\cdot\dot{\theta}} + \bm{G(\theta)}
     \end{split}
 \end{equation}
+Where,
+\begin{equation}
+    \bm{M(\theta)}
+\end{equation}
 
 \section{Transformation to Relative Joint Angles}
-In robotic manipulator applications, it is more convenient to use relative joint angles rather than absolute angles. We can derive the relative angle formulation by applying a coordinate transformation to the absolute angle equations derived previously.
+The angles \(\theta_1\) and \(\theta_2\) are with respect to the x-axis. Using these generalized coordinates is conventional to analyze the behaviour of a double pendelum system. However, in robotic applications, it's more practical to express the angle of the second joint with respect to the first. We will now express the above equations in terms of these 'relative coordinates'.
 
 \subsection{Coordinate Transformation}
 Define the new generalized coordinates \(\bm{q} = [q_1, q_2]^T\) related to the absolute angles \(\bm{\theta} = [\theta_1, \theta_2]^T\) by:
@@ -220,117 +228,50 @@ From Section 3, the absolute angle formulation gave us:
     \end{split}
 \end{equation}
 
-Now we substitute the transformations. Using \(\cos(\theta_1 - \theta_2) = \cos(-q_2) = \cos q_2\) and \(\sin(\theta_1 - \theta_2) = \sin(-q_2) = -\sin q_2\):
+\subsection{Applying the Coordinate Transformation}
+We substitute the transformations using:
+\begin{itemize}
+    \item \(\cos(\theta_1 - \theta_2) = \cos(-q_2) = \cos q_2\)
+    \item \(\sin(\theta_1 - \theta_2) = \sin(-q_2) = -\sin q_2\)
+    \item \(\ddot{\theta}_1 = \ddot{q}_1, \quad \ddot{\theta}_2 = \ddot{q}_1 + \ddot{q}_2\)
+    \item \(\dot{\theta}_1 = \dot{q}_1, \quad \dot{\theta}_2 = \dot{q}_1 + \dot{q}_2\)
+    \item \(\theta_1 = q_1, \quad \theta_2 = q_1 + q_2\)
+\end{itemize}
 
-\textbf{Inertia Matrix:}
+\textbf{Inertia Matrix:} The inertia matrix transforms directly by substituting \(\cos(\theta_1 - \theta_2) = \cos q_2\):
 \begin{equation}
-    \bm{M}_{\text{rel}} = \begin{bmatrix}
-    (m_1 + m_2)L_1^2 & m_2L_1L_2\cos q_2\\
-    m_2L_1L_2\cos q_2 & m_2L_2^2
+    \bm{M}(q) = \begin{bmatrix}
+    (m_1 + m_2)l_1^2 & m_2l_1l_2\cos q_2\\
+    m_2l_1l_2\cos q_2 & m_2l_2^2
     \end{bmatrix}
 \end{equation}
 
-\textbf{For the Coriolis matrix,} substitute \(\dot{\theta}_1 = \dot{q}_1\) and \(\dot{\theta}_2 = \dot{q}_1 + \dot{q}_2\):
+However, the acceleration vector changes from \(\begin{bmatrix}\ddot{\theta}_1\\\ddot{\theta}_2\end{bmatrix}\) to \(\begin{bmatrix}\ddot{q}_1\\\ddot{q}_1 + \ddot{q}_2\end{bmatrix}\). To express the equations properly in \(\bm{q}\) coordinates, we need to account for this in the inertia matrix. The transformed inertia matrix becomes:
 \begin{equation}
-    \begin{split}
-    \bm{C}_{\text{rel}}\begin{bmatrix}\dot{q}_1\\\dot{q}_2\end{bmatrix} &= 
-    \begin{bmatrix}
-    0 & m_2L_1L_2(\dot{q}_1 + \dot{q}_2)\sin(-q_2)\\
-    -m_2L_1L_2\dot{q}_1\sin(-q_2) & 0
-    \end{bmatrix}
-    \begin{bmatrix}
-    \dot{q}_1\\\dot{q}_2
-    \end{bmatrix}
-    \\&=
-    \begin{bmatrix}
-    0 & -m_2L_1L_2(\dot{q}_1 + \dot{q}_2)\sin q_2\\
-    m_2L_1L_2\dot{q}_1\sin q_2 & 0
-    \end{bmatrix}
-    \begin{bmatrix}
-    \dot{q}_1\\\dot{q}_2
-    \end{bmatrix}
-    \\&=
-    \begin{bmatrix}
-    -m_2L_1L_2(\dot{q}_1 + \dot{q}_2)\dot{q}_2\sin q_2\\
-    m_2L_1L_2\dot{q}_1^2\sin q_2
-    \end{bmatrix}
-    \end{split}
-\end{equation}
-
-This can be written as:
-\begin{equation}
-    \bm{C}_{\text{rel}} = 
-    \begin{bmatrix}
-    -m_2L_1L_2\dot{q}_2\sin q_2 & -m_2L_1L_2(\dot{q}_1 + \dot{q}_2)\sin q_2\\
-    m_2L_1L_2\dot{q}_1\sin q_2 & 0
+    \bm{M}(q) = \begin{bmatrix}
+    (m_1 + m_2)l_1^2 + m_2l_2^2 + 2m_2l_1l_2\cos q_2 & m_2l_2^2 + m_2l_1l_2\cos q_2\\
+    m_2l_2^2 + m_2l_1l_2\cos q_2 & m_2l_2^2
     \end{bmatrix}
 \end{equation}
 
-\textbf{For the gravity vector,} substitute \(\theta_1 = q_1\) and \(\theta_2 = q_1 + q_2\):
+\textbf{Coriolis Matrix:} Substituting \(\dot{\theta}_1 = \dot{q}_1\), \(\dot{\theta}_2 = \dot{q}_1 + \dot{q}_2\), and \(\sin(\theta_1 - \theta_2) = -\sin q_2\):
 \begin{equation}
-    \bm{G}_{\text{rel}} = \begin{bmatrix}
-    (m_1 + m_2)gL_1\cos q_1\\
-    m_2gL_2\cos(q_1 + q_2)
+    \bm{C}(q,\dot{q}) = \begin{bmatrix}
+    -m_2l_1l_2\sin q_2\dot{q}_2 & -m_2l_1l_2\sin q_2(\dot{q}_1 + \dot{q}_2)\\
+    m_2l_1l_2\sin q_2\dot{q}_1 & 0
     \end{bmatrix}
 \end{equation}
 
-\subsection{Acceleration Transformation}
-We also need to transform the acceleration vector. Since:
+\textbf{Gravity Vector:} Substituting \(\theta_1 = q_1\) and \(\theta_2 = q_1 + q_2\):
 \begin{equation}
-    \begin{bmatrix}
-    \ddot{\theta}_1\\\ddot{\theta}_2
+    \bm{G}(q) = \begin{bmatrix}
+    (m_1 + m_2)gl_1\cos q_1 + m_2gl_2\cos(q_1 + q_2)\\
+    m_2gl_2\cos(q_1 + q_2)
     \end{bmatrix}
-    =
-    \begin{bmatrix}
-    1 & 0\\
-    1 & 1
-    \end{bmatrix}
-    \begin{bmatrix}
-    \ddot{q}_1\\\ddot{q}_2
-    \end{bmatrix}
-    = \bm{J}\begin{bmatrix}
-    \ddot{q}_1\\\ddot{q}_2
-    \end{bmatrix}
-\end{equation}
-
-The complete transformation requires left-multiplying by \(\bm{J}^{-T}\) where:
-\begin{equation}
-    \bm{J}^{-1} = \begin{bmatrix}
-    1 & 0\\
-    -1 & 1
-    \end{bmatrix}
-\end{equation}
-
-Therefore, starting from \(\bm{\tau} = \bm{M}(\bm{\theta})\ddot{\bm{\theta}} + \ldots\), we get:
-\begin{equation}
-    \bm{\tau} = \bm{J}^{-T}\bm{M}(\bm{\theta})\bm{J}^{-1}\bm{J}\ddot{\bm{q}} + \ldots
-\end{equation}
-
-Computing \(\bm{M}_{\text{new}} = \bm{J}^{-T}\bm{M}\bm{J}^{-1}\):
-\begin{equation}
-    \begin{split}
-    \bm{M}_{\text{new}} &= \begin{bmatrix}
-    1 & -1\\
-    0 & 1
-    \end{bmatrix}
-    \begin{bmatrix}
-    (m_1 + m_2)L_1^2 & m_2L_1L_2\cos q_2\\
-    m_2L_1L_2\cos q_2 & m_2L_2^2
-    \end{bmatrix}
-    \begin{bmatrix}
-    1 & 0\\
-    -1 & 1
-    \end{bmatrix}
-    \\&=
-    \begin{bmatrix}
-    (m_1+m_2)L_1^2+m_2L_2^2+2m_2L_1L_2\cos q_2 & m_2L_2^2+m_2L_1L_2\cos q_2\\
-    m_2L_2^2+m_2L_1L_2\cos q_2 & m_2L_2^2
-    \end{bmatrix}
-    \end{split}
 \end{equation}
 
 \subsection{Final Matrix Form for Relative Angles}
-The complete equations of motion in relative joint angle coordinates are:
+Factoring the matrices to match standard form, the complete equations of motion in relative joint angle coordinates are:
 \begin{equation}
     \begin{split}
     \begin{bmatrix}
@@ -338,31 +279,27 @@ The complete equations of motion in relative joint angle coordinates are:
     \end{bmatrix}
     &=
     \begin{bmatrix}
-    (m_1+m_2)l_1^2+m_2l_2^2+2m_2l_1l_2\cos q_2 & m_2l_2^2+m_2l_1l_2\cos q_2\\
-    m_2l_2^2+m_2l_1l_2\cos q_2 & m_2l_2^2
+    (m_1+m_2)l_1^2+m_2l_2(l_2+2l_1\cos q_2) & m_2l_2(l_2+l_1\cos q_2)\\
+    m_2l_2(l_2+l_1\cos q_2) & m_2l_2^2
     \end{bmatrix}
     \begin{bmatrix}
         \ddot{q}_1\\\ddot{q}_2
     \end{bmatrix}
     \\&+
     \begin{bmatrix}
-    -m_2l_1l_2\dot{q}_2\sin q_2 & -m_2l_1l_2(\dot{q}_1+\dot{q}_2)\sin q_2\\
-    m_2l_1l_2\dot{q}_1\sin q_2 & 0
+    -m_2l_1l_2\sin q_2\cdot\dot{q}_2 & -m_2l_1l_2\sin q_2(\dot{q}_1+\dot{q}_2)\\
+    m_2l_1l_2\sin q_2\cdot\dot{q}_1 & 0
     \end{bmatrix}
     \begin{bmatrix}
     \dot{q}_1\\\dot{q}_2
     \end{bmatrix}
     \\&+
     \begin{bmatrix}
-    (m_1+m_2)gl_1\cos q_1+m_2gl_2\cos(q_1+q_2)\\
+    m_1l_1g\cos q_1+m_2g(l_2\cos(q_1+q_2)+l_1\cos q_1)\\
     m_2gl_2\cos(q_1+q_2)
     \end{bmatrix}
     \\[7pt]\implies \bm{\tau} &= \bm{M(q)\cdot\ddot{q}} + \bm{C(q,\dot{q})\cdot\dot{q}} + \bm{G(q)}
     \end{split}
 \end{equation}
-
-This relative angle formulation is standard in robotic manipulator control, where \(q_1\) represents the absolute base joint angle and \(q_2\) represents the relative elbow joint angle.
-
-\end{document}
 
 \end{document}
