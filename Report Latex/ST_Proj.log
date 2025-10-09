@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.10.7)  9 OCT 2025 18:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2026/dev/Arch Linux) (preloaded format=pdflatex 2025.10.7)  9 OCT 2025 20:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -309,28 +309,215 @@ Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
 Package bm Info: No bold for \U/msa/m/n, using \pmb.
 Package bm Info: No bold for \U/msb/m/n, using \pmb.
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+) (/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen189
+\lightrulewidth=\dimen190
+\cmidrulewidth=\dimen191
+\belowrulesep=\dimen192
+\belowbottomsep=\dimen193
+\aboverulesep=\dimen194
+\abovetopsep=\dimen195
+\cmidrulesep=\dimen196
+\cmidrulekern=\dimen197
+\defaultaddspace=\dimen198
+\@cmidla=\count308
+\@cmidlb=\count309
+\@aboverulesep=\dimen199
+\@belowrulesep=\dimen256
+\@thisruleclass=\count310
+\@lastruleclass=\count311
+\@thisrulewidth=\dimen257
+) (/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+ (/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+ (/usr/share/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+
+Package nameref Warning: The definition of \label has changed! 
+(nameref)                Check your packages! 
+(nameref)                Replacing it with the kernel definition on input line 149.
+
+\c@section@level=\count312
+) (/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count313
+) (/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen258
+\Hy@linkcounter=\count314
+\Hy@pagecounter=\count315
+ (/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count316
+ (/usr/share/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count317
+ (/usr/share/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip23
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen259
+ (/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count318
+\Field@Width=\dimen260
+\Fld@charsize=\dimen261
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+ (/usr/share/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count319
+\c@Item=\count320
+\c@Hfootnote=\count321
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-11-05 v7.01l Hyperref driver for pdfTeX
+ (/usr/share/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
+with kernel methods
+)
+\Fld@listcount=\count322
+\c@bookmark@seq@number=\count323
+ (/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+ (/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 285.
+)
+\Hy@SectionHShift=\skip81
+) (/usr/share/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count324
+\lst@gtempboxa=\box66
+\lst@token=\toks33
+\lst@length=\count325
+\lst@currlwidth=\dimen262
+\lst@column=\count326
+\lst@pos=\count327
+\lst@lostspace=\dimen263
+\lst@width=\dimen264
+\lst@newlines=\count328
+\lst@lineno=\count329
+\lst@maxwidth=\dimen265
+ (/usr/share/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
+) (/usr/share/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+\c@lstnumber=\count330
+\lst@skipnumbers=\count331
+\lst@framebox=\box67
+) (/usr/share/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2024/09/23 1.10c listings configuration
+))
+Package: listings 2024/09/23 1.10c (Carsten Heinz)
+ (/usr/share/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 )
 
 LaTeX Warning: Unused global option(s):
     [14pt].
 
-(./ST_Proj.aux)
+(./ST_Proj.aux
+
+LaTeX Warning: Label `lst:fcn' multiply defined.
+
+
+LaTeX Warning: Label `lst:fcn' multiply defined.
+
+
+LaTeX Warning: Label `lst:fcn' multiply defined.
+
+
+LaTeX Warning: Label `lst:fcn' multiply defined.
+
+)
 \openout1 = `ST_Proj.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 60.
+LaTeX Font Info:    ... okay on input line 60.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -368,28 +555,34 @@ LaTeX Font Info:    ... okay on input line 39.
 
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count308
-\scratchdimen=\dimen189
-\scratchbox=\box66
-\nofMPsegments=\count309
-\nofMParguments=\count310
-\everyMPshowfont=\toks33
-\MPscratchCnt=\count311
-\MPscratchDim=\dimen190
-\MPnumerator=\count312
-\makeMPintoPDFobject=\count313
-\everyMPtoPDFconversion=\toks34
+\scratchcounter=\count332
+\scratchdimen=\dimen266
+\scratchbox=\box68
+\nofMPsegments=\count333
+\nofMParguments=\count334
+\everyMPshowfont=\toks34
+\MPscratchCnt=\count335
+\MPscratchDim=\dimen267
+\MPnumerator=\count336
+\makeMPintoPDFobject=\count337
+\everyMPtoPDFconversion=\toks35
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 41.
+Package hyperref Info: Link coloring OFF on input line 60.
+ (./ST_Proj.out) (./ST_Proj.out)
+\@outlinefile=\write5
+\openout5 = `ST_Proj.out'.
+
+\c@lstlisting=\count338
+LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
  (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 41.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 63.
  (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -399,14 +592,14 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 
 [2]
-Overfull \hbox (2.30666pt too wide) detected at line 140
+Overfull \hbox (2.30666pt too wide) detected at line 161
 []
  []
 
 
 
 [3]
-Overfull \hbox (60.92949pt too wide) detected at line 189
+Overfull \hbox (60.92949pt too wide) detected at line 210
 []
  []
 
@@ -415,7 +608,7 @@ Overfull \hbox (60.92949pt too wide) detected at line 189
 [4]
 
 [5{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-Overfull \hbox (30.91783pt too wide) detected at line 339
+Overfull \hbox (30.91783pt too wide) detected at line 360
 []
  []
 
@@ -427,27 +620,272 @@ Overfull \hbox (30.91783pt too wide) detected at line 339
 
 [8]
 
-[9]
+[9] (/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
+)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 556.
 
-[10] (./ST_Proj.aux)
+
+[10]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 598.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 598.
+
+<pcon/pControl.png, id=394, 871.45575pt x 429.40425pt>
+File: pcon/pControl.png Graphic file (type png)
+<use pcon/pControl.png>
+Package pdftex.def Info: pcon/pControl.png  used on input line 610.
+(pdftex.def)             Requested size: 341.43437pt x 168.24013pt.
+
+
+[11]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <8> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 616.
+
+
+[12 <./pcon/pControl.png>]
+<pcon/IMG-20251009-WA0010.jpg, id=448, 702.625pt x 567.11874pt>
+File: pcon/IMG-20251009-WA0010.jpg Graphic file (type jpg)
+<use pcon/IMG-20251009-WA0010.jpg>
+Package pdftex.def Info: pcon/IMG-20251009-WA0010.jpg  used on input line 676.
+(pdftex.def)             Requested size: 341.43437pt x 275.59743pt.
+
+
+[13 <./pcon/IMG-20251009-WA0010.jpg>]
+<pcon/IMG-20251009-WA0006.jpg, id=457, 714.67pt x 534.99875pt>
+File: pcon/IMG-20251009-WA0006.jpg Graphic file (type jpg)
+<use pcon/IMG-20251009-WA0006.jpg>
+Package pdftex.def Info: pcon/IMG-20251009-WA0006.jpg  used on input line 692.
+(pdftex.def)             Requested size: 341.43437pt x 255.59645pt.
+
+
+[14 <./pcon/IMG-20251009-WA0006.jpg>]
+<pcon/IMG-20251009-WA0007.jpg, id=463, 708.6475pt x 560.0925pt>
+File: pcon/IMG-20251009-WA0007.jpg Graphic file (type jpg)
+<use pcon/IMG-20251009-WA0007.jpg>
+Package pdftex.def Info: pcon/IMG-20251009-WA0007.jpg  used on input line 708.
+(pdftex.def)             Requested size: 341.43437pt x 269.85835pt.
+
+
+[15 <./pcon/IMG-20251009-WA0007.jpg>]
+<pcon/IMG-20251009-WA0009.jpg, id=469, 1606.0pt x 998.73125pt>
+File: pcon/IMG-20251009-WA0009.jpg Graphic file (type jpg)
+<use pcon/IMG-20251009-WA0009.jpg>
+Package pdftex.def Info: pcon/IMG-20251009-WA0009.jpg  used on input line 724.
+(pdftex.def)             Requested size: 341.43437pt x 212.33044pt.
+<pcon/IMG-20251009-WA0008.jpg, id=470, 1606.0pt x 996.72375pt>
+File: pcon/IMG-20251009-WA0008.jpg Graphic file (type jpg)
+<use pcon/IMG-20251009-WA0008.jpg>
+Package pdftex.def Info: pcon/IMG-20251009-WA0008.jpg  used on input line 739.
+(pdftex.def)             Requested size: 341.43437pt x 211.90366pt.
+
+
+[16 <./pcon/IMG-20251009-WA0009.jpg>]
+
+[17 <./pcon/IMG-20251009-WA0008.jpg>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 756.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 756.
+
+<pipi/piControl.png, id=481, 791.95876pt x 436.63126pt>
+File: pipi/piControl.png Graphic file (type png)
+<use pipi/piControl.png>
+Package pdftex.def Info: pipi/piControl.png  used on input line 769.
+(pdftex.def)             Requested size: 341.43437pt x 188.24745pt.
+
+
+[18 <./pipi/piControl.png>]
+<pipi/IMG-20251009-WA0013.jpg, id=495, 714.67pt x 562.1pt>
+File: pipi/IMG-20251009-WA0013.jpg Graphic file (type jpg)
+<use pipi/IMG-20251009-WA0013.jpg>
+Package pdftex.def Info: pipi/IMG-20251009-WA0013.jpg  used on input line 829.
+(pdftex.def)             Requested size: 341.43437pt x 268.54413pt.
+
+
+[19]
+<pipi/IMG-20251009-WA0017.jpg, id=521, 707.64375pt x 566.115pt>
+File: pipi/IMG-20251009-WA0017.jpg Graphic file (type jpg)
+<use pipi/IMG-20251009-WA0017.jpg>
+Package pdftex.def Info: pipi/IMG-20251009-WA0017.jpg  used on input line 844.
+(pdftex.def)             Requested size: 341.43437pt x 273.14877pt.
+
+
+[20 <./pipi/IMG-20251009-WA0013.jpg>]
+<pipi/IMG-20251009-WA0016.jpg, id=527, 701.62125pt x 561.09625pt>
+File: pipi/IMG-20251009-WA0016.jpg Graphic file (type jpg)
+<use pipi/IMG-20251009-WA0016.jpg>
+Package pdftex.def Info: pipi/IMG-20251009-WA0016.jpg  used on input line 858.
+(pdftex.def)             Requested size: 341.43437pt x 273.056pt.
+
+
+[21 <./pipi/IMG-20251009-WA0017.jpg>]
+<pipi/IMG-20251009-WA0014.jpg, id=533, 702.625pt x 563.10374pt>
+File: pipi/IMG-20251009-WA0014.jpg Graphic file (type jpg)
+<use pipi/IMG-20251009-WA0014.jpg>
+Package pdftex.def Info: pipi/IMG-20251009-WA0014.jpg  used on input line 872.
+(pdftex.def)             Requested size: 341.43437pt x 273.6463pt.
+
+
+[22 <./pipi/IMG-20251009-WA0016.jpg>]
+<pipi/IMG-20251009-WA0015.jpg, id=539, 697.60625pt x 568.1225pt>
+File: pipi/IMG-20251009-WA0015.jpg Graphic file (type jpg)
+<use pipi/IMG-20251009-WA0015.jpg>
+Package pdftex.def Info: pipi/IMG-20251009-WA0015.jpg  used on input line 885.
+(pdftex.def)             Requested size: 341.43437pt x 278.0617pt.
+
+
+[23 <./pipi/IMG-20251009-WA0014.jpg>]
+
+[24 <./pipi/IMG-20251009-WA0015.jpg>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 901.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 901.
+
+<pddp/pdControl.png, id=550, 807.015pt x 437.83575pt>
+File: pddp/pdControl.png Graphic file (type png)
+<use pddp/pdControl.png>
+Package pdftex.def Info: pddp/pdControl.png  used on input line 913.
+(pdftex.def)             Requested size: 341.43437pt x 185.23929pt.
+
+
+[25 <./pddp/pdControl.png>]
+<pddp/IMG-20251009-WA0020.jpg, id=564, 707.64375pt x 565.11125pt>
+File: pddp/IMG-20251009-WA0020.jpg Graphic file (type jpg)
+<use pddp/IMG-20251009-WA0020.jpg>
+Package pdftex.def Info: pddp/IMG-20251009-WA0020.jpg  used on input line 971.
+(pdftex.def)             Requested size: 341.43437pt x 272.66446pt.
+
+
+[26]
+<pddp/IMG-20251009-WA0024.jpg, id=591, 704.6325pt x 568.1225pt>
+File: pddp/IMG-20251009-WA0024.jpg Graphic file (type jpg)
+<use pddp/IMG-20251009-WA0024.jpg>
+Package pdftex.def Info: pddp/IMG-20251009-WA0024.jpg  used on input line 986.
+(pdftex.def)             Requested size: 341.43437pt x 275.28767pt.
+
+
+[27 <./pddp/IMG-20251009-WA0020.jpg>]
+<pddp/IMG-20251009-WA0023.jpg, id=597, 700.6175pt x 562.1pt>
+File: pddp/IMG-20251009-WA0023.jpg Graphic file (type jpg)
+<use pddp/IMG-20251009-WA0023.jpg>
+Package pdftex.def Info: pddp/IMG-20251009-WA0023.jpg  used on input line 1000.
+(pdftex.def)             Requested size: 341.43437pt x 273.93045pt.
+
+
+[28 <./pddp/IMG-20251009-WA0024.jpg>]
+<pddp/IMG-20251009-WA0021.jpg, id=603, 705.63625pt x 567.11874pt>
+File: pddp/IMG-20251009-WA0021.jpg Graphic file (type jpg)
+<use pddp/IMG-20251009-WA0021.jpg>
+Package pdftex.def Info: pddp/IMG-20251009-WA0021.jpg  used on input line 1014.
+(pdftex.def)             Requested size: 341.43437pt x 274.4119pt.
+
+
+[29 <./pddp/IMG-20251009-WA0023.jpg>]
+<pddp/IMG-20251009-WA0022.jpg, id=609, 711.65875pt x 569.12625pt>
+File: pddp/IMG-20251009-WA0022.jpg Graphic file (type jpg)
+<use pddp/IMG-20251009-WA0022.jpg>
+Package pdftex.def Info: pddp/IMG-20251009-WA0022.jpg  used on input line 1027.
+(pdftex.def)             Requested size: 341.43437pt x 273.04723pt.
+
+
+[30 <./pddp/IMG-20251009-WA0021.jpg>]
+Overfull \hbox (3.30283pt too wide) in paragraph at lines 1042--1043
+\OT1/cmr/m/n/12 This sub-sec-tion an-a-lyzes the per-for-mance of a Proportional-Integral-Derivative (PID)
+ []
+
+
+
+[31 <./pddp/IMG-20251009-WA0022.jpg>]
+<pid/pidControl.png, id=621, 687.16725pt x 437.2335pt>
+File: pid/pidControl.png Graphic file (type png)
+<use pid/pidControl.png>
+Package pdftex.def Info: pid/pidControl.png  used on input line 1047.
+(pdftex.def)             Requested size: 341.43437pt x 217.24852pt.
+
+
+[32 <./pid/pidControl.png>]
+<pid/IMG-20251009-WA0027.jpg, id=645, 702.625pt x 564.1075pt>
+File: pid/IMG-20251009-WA0027.jpg Graphic file (type jpg)
+<use pid/IMG-20251009-WA0027.jpg>
+Package pdftex.def Info: pid/IMG-20251009-WA0027.jpg  used on input line 1108.
+(pdftex.def)             Requested size: 341.43437pt x 274.13408pt.
+
+
+[33]
+<pid/IMG-20251009-WA0029.jpg, id=660, 712.6625pt x 565.11125pt>
+File: pid/IMG-20251009-WA0029.jpg Graphic file (type jpg)
+<use pid/IMG-20251009-WA0029.jpg>
+Package pdftex.def Info: pid/IMG-20251009-WA0029.jpg  used on input line 1123.
+(pdftex.def)             Requested size: 341.43437pt x 270.74156pt.
+
+
+[34 <./pid/IMG-20251009-WA0027.jpg>]
+<pid/IMG-20251009-WA0025.jpg, id=667, 701.62125pt x 569.12625pt>
+File: pid/IMG-20251009-WA0025.jpg Graphic file (type jpg)
+<use pid/IMG-20251009-WA0025.jpg>
+Package pdftex.def Info: pid/IMG-20251009-WA0025.jpg  used on input line 1137.
+(pdftex.def)             Requested size: 341.43437pt x 276.96379pt.
+
+
+[35 <./pid/IMG-20251009-WA0029.jpg>]
+Overfull \hbox (8.22658pt too wide) in paragraph at lines 1143--1144
+[]\OT1/cmr/bx/n/12 Dynamic Re-sponse: \OT1/cmr/m/n/12 The torque pro-file is very sim-i-lar to the PD con-troller's|a
+ []
+
+<pid/IMG-20251009-WA0028.jpg, id=673, 702.625pt x 564.1075pt>
+File: pid/IMG-20251009-WA0028.jpg Graphic file (type jpg)
+<use pid/IMG-20251009-WA0028.jpg>
+Package pdftex.def Info: pid/IMG-20251009-WA0028.jpg  used on input line 1151.
+(pdftex.def)             Requested size: 341.43437pt x 274.13408pt.
+
+
+[36 <./pid/IMG-20251009-WA0025.jpg>]
+<pid/IMG-20251009-WA0026.jpg, id=679, 705.63625pt x 569.12625pt>
+File: pid/IMG-20251009-WA0026.jpg Graphic file (type jpg)
+<use pid/IMG-20251009-WA0026.jpg>
+Package pdftex.def Info: pid/IMG-20251009-WA0026.jpg  used on input line 1164.
+(pdftex.def)             Requested size: 341.43437pt x 275.38327pt.
+
+
+[37 <./pid/IMG-20251009-WA0028.jpg>]
+
+[38 <./pid/IMG-20251009-WA0026.jpg>] (./ST_Proj.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `ST_Proj.out' has not changed.
+(rerunfilecheck)             Checksum: 34F1A49B153D9A3ED5E0F19C9C9B4419;13474.
  ) 
 Here is how much of TeX's memory you used:
- 5046 strings out of 475171
- 74055 string characters out of 5767095
- 489791 words of memory out of 5000000
- 27978 multiletter control sequences out of 15000+600000
- 568098 words of font info for 69 fonts, out of 8000000 for 9000
+ 15466 strings out of 475171
+ 229974 string characters out of 5767095
+ 1008686 words of memory out of 5000000
+ 37943 multiletter control sequences out of 15000+600000
+ 573394 words of font info for 90 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 68i,23n,86p,610b,299s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on ST_Proj.pdf (10 pages, 184392 bytes).
+ 75i,23n,86p,824b,2712s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
+Output written on ST_Proj.pdf (38 pages, 1604268 bytes).
 PDF statistics:
- 108 PDF objects out of 1000 (max. 8388607)
- 67 compressed objects within 1 object stream
- 0 named destinations out of 1000 (max. 500000)
- 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 846 PDF objects out of 1000 (max. 8388607)
+ 730 compressed objects within 8 object streams
+ 315 named destinations out of 1000 (max. 500000)
+ 649 words of extra memory for PDF output out of 10000 (max. 10000000)
 

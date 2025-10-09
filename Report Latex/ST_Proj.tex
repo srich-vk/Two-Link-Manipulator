@@ -12,10 +12,31 @@
 \usepackage{titleref}
 \usepackage{breqn}
 \usepackage{bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
 
 \title{\vspace{-50pt} \begin{huge}\textbf{Two Link Manipulator}\end{huge} \\ Team marks\_dedo\_pls \vspace{-7pt}}
 \author{Vedant Zope, Kavya Pandey, Siddharth Sinha, \\Advaith Sudharshan, Sricharan Vinoth Kumar \vspace{5pt}}
 \date{}
+
+\lstdefinestyle{MatlabStyle}{
+    language=Matlab,
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!40!black},
+    stringstyle=\color{orange!90!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    captionpos=b
+}
 
 \linespread{1.5}
 \setlength{\parindent}{0pt}
@@ -529,6 +550,630 @@ For the two-link manipulator, the complete control law for both joints is:
 \end{equation}
 
 A PID Control System combines the advantages of all the above scheme, giving us zero steady state error (Integral), fast response to large errors (Proportional) and reduced overshoot and oscillations (Derivative), giving us a superior performance. However, such a PID control system is harder to implement and tuning is required to get the gain values, since the optimal values for \(K_p, K_d\) and \(K_i\), depend on system parameters (masses, lengths) and performance requirements (rise time, overshoot, settling time).
+
+\section{MATLAB Simulation}
+\noindent These are the values of all the parameters used throughout the simulink for P, PI, PD, PID controllers.
+\begin{lstlisting}[style=MatlabStyle, caption={Parameter list used in simulink}, label={lst:fcn}]
+% init param
+m1 = 5;           
+m2 = 3;         
+l1 = 0.25;      
+l2 = 0.15;       
+g = 9.81;      
+
+% init condition
+q1_init = 0.2;   
+q2_init = 0.15;  
+q1dot_init = 0;  
+q2dot_init = 0;   
+
+q_init = [q1_init; q2_init];
+qdot_init = [q1dot_init; q2dot_init];
+
+% desired config
+q_desired = [0; 0];  
+
+% sim param
+t_end = 15;         
+dt = 0.01;          
+
+% control gain
+% P
+Kp1 = 10;
+Kp2 = 6;
+
+% I 
+Ki1 = 2;
+Ki2 = 1;
+
+% D
+Kd1 = 10;
+Kd2 = 6;
+\end{lstlisting}
+
+\subsection{Introduction to Proportional Control}
+
+This section provides a detailed analysis of the simulation results for a Proportional (P) controller tasked with moving a 2-link robotic manipulator to a desired zero-radian position. The analysis interprets the graphical data for joint angles, error signals, control torques, and joint velocities to evaluate the controller's performance, strengths, and limitations.
+
+\subsubsection{The Role of the Proportional Gain ($K_p$)}
+
+The proportional gain, $K_p$, is the tuning parameter that dictates the controller's aggressiveness. Its value represents a critical trade-off in system performance:
+\begin{itemize}
+    \item \textbf{High Gain ($K_p$):} A higher gain results in a more aggressive response, leading to faster convergence towards the target and a reduction in steady-state error. However, if the gain is too high, it can cause the system to overshoot the target and may lead to oscillations or instability.
+    \item \textbf{Low Gain ($K_p$):} A lower gain produces a gentler, slower response that is less likely to overshoot. The trade-off is a longer settling time and potentially a larger steady-state error.
+\end{itemize}
+The selected gains for this system, $K_p = [5, 3]$ for Joint 1 and Joint 2 respectively, were chosen to balance response speed with stability.
+
+\subsubsection{Simulink of Proportional Controller}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/pControl.png}
+    \caption{Block diagram of P-Controller}
+    \label{fig:block_diagram_pc}
+\end{figure}
+    The matlab function used is:
+\begin{lstlisting}[style=MatlabStyle, caption={MATLAB function for computing $\ddot{q}$}, label={lst:fcn}]
+function q_ddot = fcn(tau, q, q_dot, m1, m2, l1, l2, g)
+    q1 = q(1); q2 = q(2);
+    q1_dot = q_dot(1); q2_dot = q_dot(2);
+    
+    % M Matrix
+    M11 = (m1 + m2)*l1^2 + m2*l2^2 + 2*m2*l1*l2*cos(q2);
+    M12 = m2*l2^2 + m2*l1*l2*cos(q2);
+    M22 = m2*l2^2;
+    M = [M11, M12; M12, M22];
+    
+    % C Vector
+    h = -m2*l1*l2*sin(q2);
+    C_vec = [h*q2_dot*(2*q1_dot + q2_dot);
+             -h*q1_dot^2];
+    
+    % G Matrix
+    G1 = (m1 + m2)*g*l1*sin(q1) + m2*g*l2*sin(q1 + q2);
+    G2 = m2*g*l2*sin(q1 + q2);
+    G_vec = [G1; G2];
+    
+    % Damping
+    b = 5; 
+    
+    q_ddot = M \ (tau - C_vec - G_vec - b*q_dot);
+end
+\end{lstlisting}
+
+
+
+
+
+
+\subsection{Quantitative Results Summary}
+
+The key performance metrics from the simulation are summarized in Table 1. These results provide a quantitative basis for the graphical analysis that follows.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Controller Performance Metrics}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Joint 1} & \textbf{Joint 2} \\
+\midrule
+Initial Position      & 0.20 rad         & 0.15 rad         \\
+Final Position        & 0.005 rad        & 0.010 rad        \\
+Settling Time         & $\approx$2 sec   & $\approx$2 sec   \\
+Steady-State Error    & 2.5\%            & 6.7\%            \\
+Peak Torque           & 0.2 N·m          & 0.5 N·m          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis of Simulation Plots}
+
+The following analysis is based on the Simulink scope plots generated from the simulation.
+
+\subsubsection{Joint Angles (Position Response)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/IMG-20251009-WA0010.jpg}
+    \caption{Joint Angle Response (rad vs. sec)}
+    \label{fig:joint_angles}
+\end{figure}
+
+This plot shows the angular position (in radians) of each joint over the 5-second simulation period.
+\begin{itemize}
+    \item \textbf{Initial Conditions:} The simulation correctly initializes Joint 1 (blue) at 0.2 rad and Joint 2 (yellow) at 0.15 rad.
+    \item \textbf{Transient Response:} The controller effectively drives both joints towards the target position of 0 rad. Joint 1 exhibits a smooth, well-damped response with no overshoot. In contrast, Joint 2 displays a slight overshoot, crossing the zero-radian mark at approximately $t=0.75$s before correcting itself.
+    \item \textbf{Steady-State Response:} Both joints settle near their target position within approximately 2 seconds. However, a distinct \textbf{steady-state error} is visible, where neither joint reaches exactly zero. This confirms the results from the summary table and is a classic limitation of P-only control in systems with persistent disturbances like gravity.
+\end{itemize}
+
+\subsubsection{Error Signal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/IMG-20251009-WA0006.jpg}
+    \caption{Error Signal (rad vs. sec)}
+    \label{fig:error_signal}
+\end{figure}
+
+This plot illustrates the error signal ($e = q_{\text{desired}} - q$) for each joint over time.
+\begin{itemize}
+    \item \textbf{Initial Error:} With a desired position of zero, the initial errors are correctly shown as -0.2 for Joint 1 and -0.15 for Joint 2.
+    \item \textbf{Error Reduction:} The controller's primary function is to drive this error to zero. The plot shows a rapid reduction in error within the first 1.5 seconds.
+    \item \textbf{Steady-State Error:} This graph clearly visualizes the controller's primary limitation. The error for both joints converges not to zero, but to small, constant negative values. This persistent error is necessary for the P-controller to generate the continuous torque required to hold the manipulator's links against the force of gravity at the final position.
+\end{itemize}
+
+\subsubsection{Control Torques}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/IMG-20251009-WA0007.jpg}
+    \caption{Control Torque (N·m vs. sec)}
+    \label{fig:control_torques}
+\end{figure}
+
+This plot reveals the torque applied by the controller to each joint motor.
+\begin{itemize}
+    \item \textbf{Initial Torque:} The controller applies a significant negative initial torque, which is proportional to the large initial error, to initiate movement towards the target.
+    \item \textbf{Dynamic Response:} The torque profiles are dynamic. For Joint 2 (yellow), after the initial negative torque, a positive torque is applied (peaking at +0.5 N·m) to decelerate the link and counteract the overshoot observed in the position plot.
+    \item \textbf{Steady-State Torque:} Critically, the torques do not decay to zero. They settle at constant, non-zero positive values. This demonstrates that a continuous muscular effort is required to hold the arm against gravity. This holding torque is directly generated by the steady-state error, providing a clear link between the two observations.
+\end{itemize}
+
+\subsubsection{Joint Velocities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/IMG-20251009-WA0009.jpg}
+    \caption{Joint Velocity (rad/s vs. sec)}
+    \label{fig:joint_velocities}
+\end{figure}
+
+This plot shows the angular velocity of each joint.
+\begin{itemize}
+    \item \textbf{Initial and Final State:} The velocities correctly start and end at zero, indicating the manipulator is at rest before and after the maneuver.
+    \item \textbf{Transient Response:} Both joints accelerate in the negative direction, reaching peak velocity around $t=0.3$s. The velocity of Joint 2 (yellow) briefly becomes positive as it reverses direction slightly to correct its position overshoot.
+\end{itemize}
+
+\subsubsection{Joint Accelerations}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pcon/IMG-20251009-WA0008.jpg}
+    \caption{Joint Acceleration (rad/s² vs. sec)}
+    \label{fig:joint_accelerations}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Observation:} The plot indicates that the angular acceleration for both joints is effectively zero throughout the entire simulation, following an initial impulse that is not captured by the scope's resolution.
+    \item \textbf{Analysis:} A zero-acceleration profile implies that the system is operating in a \textbf{quasi-static} or heavily damped regime. In this condition, the inertial forces ($M\ddot{q}$) are negligible compared to the gravitational, damping, and control forces. The controller's torque is almost entirely dedicated to counteracting the gravity vector ($G$) and the artificially introduced damping term ($b\dot{q}$). This suggests that the chosen damping coefficient ($b=5$) is very high, forcing the manipulator to move slowly and smoothly, effectively "creeping" into its final position without significant acceleration or deceleration phases. This type of motion prioritizes stability and smoothness over speed.
+\end{itemize}
+
+\subsection{Conclusion}
+The analysis of the simulation graphs confirms that the P-controller successfully actuates the 2-link manipulator towards the desired target. The system achieves a fast settling time of approximately 2 seconds. However, the plots clearly illustrate the primary drawback of proportional control: the presence of a steady-state error, which is necessary to generate the required holding torque against gravity. This inherent limitation motivates the use of more advanced control strategies, such as Integral (I) or Derivative (D) action, in applications requiring higher precision.
+
+\subsection{Introduction to Proportional-Integral Control}
+
+This report analyzes the performance of a Proportional-Integral (PI) controller for the same 2-link manipulator task. The primary goal of implementing a PI controller is to address the steady-state error limitation observed with the P-only controller.
+
+\subsubsection{The Role of the Integral Gain ($K_i$)}
+
+The integral gain, $K_i$, determines how strongly the controller reacts to the accumulated error.
+\begin{itemize}
+    \item The integral term's primary function is to \textbf{eliminate steady-state error}.
+    \item A potential drawback is that the integral action can introduce "phase lag," which may lead to increased overshoot and a longer settling time compared to a P-only controller. This effect is known as "integral windup" if not managed properly.
+\end{itemize}
+For this simulation, the gains were set to $K_p = [5, 3]$ and $K_i = [2, 1]$.
+
+
+\subsubsection{Simulink of Proportional-Integral Controller}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/piControl.png}
+    \caption{Block diagram of PI-Controller}
+    \label{fig:block_diagram_pic}
+\end{figure}
+    The matlab function used is:
+\begin{lstlisting}[style=MatlabStyle, caption={MATLAB function for computing $\ddot{q}$}, label={lst:fcn}]
+function q_ddot = fcn(tau, q, q_dot, m1, m2, l1, l2, g)
+    q1 = q(1); q2 = q(2);
+    q1_dot = q_dot(1); q2_dot = q_dot(2);
+    
+    % M Matrix
+    M11 = (m1 + m2)*l1^2 + m2*l2^2 + 2*m2*l1*l2*cos(q2);
+    M12 = m2*l2^2 + m2*l1*l2*cos(q2);
+    M22 = m2*l2^2;
+    M = [M11, M12; M12, M22];
+    
+    % C Vector
+    h = -m2*l1*l2*sin(q2);
+    C_vec = [h*q2_dot*(2*q1_dot + q2_dot);
+             -h*q1_dot^2];
+    
+    % G Matrix
+    G1 = (m1 + m2)*g*l1*sin(q1) + m2*g*l2*sin(q1 + q2);
+    G2 = m2*g*l2*sin(q1 + q2);
+    G_vec = [G1; G2];
+    
+    %damping
+    b = 5; 
+    
+    q_ddot = M \ (tau - C_vec - G_vec - b*q_dot);
+end
+
+\end{lstlisting}
+
+
+\subsection{Quantitative Results Summary}
+
+The performance of the PI controller is compared against the previous P-controller in Table 1.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Controller Performance Metrics}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{P-Controller} & \textbf{PI-Controller} \\
+\midrule
+Final Position Error  & 0.005–0.010 rad & $<$0.001 rad \\
+Settling Time         & $\approx$2 sec  & $\approx$3 sec \\
+Overshoot             & 5-8\%           & 10-15\% \\
+Steady-State Accuracy & 95\%            & $>$99.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis of Simulation Plots}
+
+\subsubsection{Joint Angles (Position Response)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/IMG-20251009-WA0013.jpg}
+    \caption{Joint Angle Response (rad vs. sec)}
+    \label{fig:pi_joint_angles}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Transient Response:} The PI controller shows a more aggressive and oscillatory response compared to the P-controller. Both joints exhibit significant overshoot, with Joint 2 (yellow) overshooting by a larger margin.
+    \item \textbf{Settling Time:} The system takes longer to settle, stabilizing around $t=3$ seconds, which is consistent with the results table. This increased settling time is a direct trade-off for adding the integral action.
+    \item \textbf{Steady-State Response:} Crucially, both joint angles converge precisely to the 0 rad target. The steady-state error that was a defining feature of the P-controller has been successfully eliminated, demonstrating the effectiveness of the integral term.
+\end{itemize}
+
+\subsubsection{Error Signal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/IMG-20251009-WA0017.jpg}
+    \caption{Error Signal (rad vs. sec)}
+    \label{fig:pi_error_signal}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Error Convergence:} This plot provides the clearest evidence of the PI controller's success. Unlike the P-controller where the error settled at a small, constant non-zero value, here the error signal for both joints oscillates but ultimately converges exactly to zero.
+    \item \textbf{Overshoot:} The error signal overshooting into positive values corresponds directly to the joint positions overshooting their target. The larger positive peak in the yellow error signal reflects the larger positional overshoot of Joint 2.
+\end{itemize}
+
+\subsubsection{Control Torques}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/IMG-20251009-WA0016.jpg}
+    \caption{Control Torque (N·m vs. sec)}
+    \label{fig:pi_control_torques}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Dynamic Response:} The torque profile is more dynamic and oscillatory. The peak torque for Joint 2 (yellow) reaches approximately -2.5 N·m, which is higher than in the P-control case. This aggressive initial action contributes to the faster initial movement and subsequent overshoot.
+    \item \textbf{Steady-State Torque:} As the position error approaches zero, the proportional part of the control torque ($K_p \cdot e$) also approaches zero. However, the integral term has accumulated the necessary value to produce a constant, non-zero holding torque to counteract gravity. This allows the system to maintain zero position error while still applying the required force.
+\end{itemize}
+
+\subsubsection{Joint Velocities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/IMG-20251009-WA0014.jpg}
+    \caption{Joint Velocity (rad/s vs. sec)}
+    \label{fig:pi_joint_velocities}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Response:} The velocity profiles reflect the oscillatory nature of the position response. The velocities become positive and negative multiple times before finally settling at zero around the 3-second mark, indicating the joints moved back and forth slightly as they converged on the target.
+\end{itemize}
+
+\subsubsection{Joint Accelerations}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pipi/IMG-20251009-WA0015.jpg}
+    \caption{Joint Acceleration (rad/s² vs. sec)}
+    \label{fig:pi_joint_accelerations}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Observation:} In contrast to the heavily damped P-controller response, this plot shows significant, non-zero accelerations.
+    \item \textbf{Analysis:} The acceleration profile is dynamic, with large initial negative values corresponding to the high initial torques. The acceleration oscillates, driving the changes in velocity seen in the previous plot. The fact that the acceleration is clearly visible indicates that the inertial forces ($M\ddot{q}$) are a significant part of the system's dynamics under PI control and are no longer negligible.
+\end{itemize}
+
+\subsection{Conclusion}
+The PI controller successfully addresses the primary limitation of the P-controller by achieving zero steady-state error. The integral action ensures high-precision final positioning, which is critical for many robotics applications. This improved accuracy comes at the cost of a longer settling time and increased overshoot in the transient response. The results demonstrate a classic engineering trade-off: prioritizing final accuracy over the speed and smoothness of the transient phase.
+
+\subsection{Introduction to Proportional-Derivative Control}
+This report details the performance of a Proportional-Derivative (PD) controller. The addition of a derivative term aims to improve the transient response of the system by providing active damping, leading to faster settling times and reduced overshoot compared to P or PI controllers.
+
+\subsubsection{The Role of the Derivative Gain ($K_d$)}
+The derivative gain, $K_d$, determines the magnitude of the damping effect.
+\begin{itemize}
+    \item The derivative term provides an \textbf{anticipatory} control action. It produces a torque that opposes the velocity of the system, effectively acting as a programmable damper.
+    \item This damping reduces oscillation and overshoot, which in turn allows for a higher proportional gain ($K_p$) to be used, resulting in a faster overall response without sacrificing stability.
+\end{itemize}
+For this simulation, the gains were set to $K_p = [10, 6]$ and $K_d = [10, 6]$.
+
+
+\subsubsection{Simulink of Proportional-Derivative Controller}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/pdControl.png}
+    \caption{Block diagram of PD-Controller}
+    \label{fig:block_diagram_pdc}
+\end{figure}
+    The matlab function used is:
+\begin{lstlisting}[style=MatlabStyle, caption={MATLAB function for computing $\ddot{q}$}, label={lst:fcn}]
+function q_ddot = fcn(tau, q, q_dot, m1, m2, l1, l2, g)
+    q1 = q(1); q2 = q(2);
+    q1_dot = q_dot(1); q2_dot = q_dot(2);
+    
+    % M Matrix
+    M11 = (m1 + m2)*l1^2 + m2*l2^2 + 2*m2*l1*l2*cos(q2);
+    M12 = m2*l2^2 + m2*l1*l2*cos(q2);
+    M22 = m2*l2^2;
+    M = [M11, M12; M12, M22];
+    
+    % C Vector
+    h = -m2*l1*l2*sin(q2);
+    C_vec = [h*q2_dot*(2*q1_dot + q2_dot);
+             -h*q1_dot^2];
+    
+    % G Matrix
+    G1 = (m1 + m2)*g*l1*sin(q1) + m2*g*l2*sin(q1 + q2);
+    G2 = m2*g*l2*sin(q1 + q2);
+    G_vec = [G1; G2];
+    
+    %damping
+    b = 5; 
+    
+    q_ddot = M \ (tau - C_vec - G_vec - b*q_dot);
+end
+
+\end{lstlisting}
+
+\subsection{Quantitative Results Summary}
+Table 1 provides a comparative summary of the performance metrics for all three controllers tested.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Controller Performance Metrics}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{P-Controller} & \textbf{PI-Controller} & \textbf{PD-Controller} \\
+\midrule
+Settling Time         & $\approx$2 sec  & $\approx$3 sec  & $\approx$1.5 sec \\
+Overshoot             & 5-8\%           & 10-15\%         & $<$5\% \\
+Final Position Error  & $\approx$0.01 rad & $<$0.001 rad    & $\approx$0.01 rad \\
+Response Quality      & Smooth          & Slow, Oscillatory & Fast \& Crisp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis of Simulation Plots}
+
+\subsubsection{Joint Angles (Position Response)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/IMG-20251009-WA0020.jpg}
+    \caption{Joint Angle Response (rad vs. sec)}
+    \label{fig:pd_joint_angles}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Transient Response:} The response is exceptionally fast and well-damped. Both joints converge towards the target smoothly and without any significant overshoot, demonstrating the effectiveness of the derivative damping.
+    \item \textbf{Settling Time:} The system is the fastest of the three controllers, settling in approximately 1.5 seconds. This rapid convergence is a direct result of the high proportional gain enabled by the stabilizing derivative action.
+    \item \textbf{Steady-State Response:} Similar to the P-controller, the PD controller exhibits a small, persistent steady-state error. The final joint positions are close to, but not exactly at, the zero-radian target. This is expected, as the derivative term becomes zero when the velocity is zero, leaving no mechanism to eliminate the final position error against gravity.
+\end{itemize}
+
+\subsubsection{Error Signal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/IMG-20251009-WA0024.jpg}
+    \caption{Error Signal (rad vs. sec)}
+    \label{fig:pd_error_signal}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Error Reduction:} The error is driven towards zero more rapidly than with either the P or PI controllers. The curve is smooth and shows no signs of oscillation.
+    \item \textbf{Steady-State Error:} The plot confirms that the error does not converge to zero. It settles at a small, constant negative value, which is required to generate the proportional torque needed to counteract gravity at the final configuration.
+\end{itemize}
+
+\subsubsection{Control Torques}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/IMG-20251009-WA0023.jpg}
+    \caption{Control Torque (N·m vs. sec)}
+    \label{fig:pd_control_torques}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Dynamic Response:} The controller initially applies a large torque due to the high proportional gain acting on the initial error. However, this torque decays very quickly as the derivative term (opposing velocity) becomes dominant, effectively braking the system and preventing overshoot. The peak torque reaches approx 2.5 N·m.
+    \item \textbf{Steady-State Torque:} As with the P-controller, the final torque settles to a non-zero value to hold the manipulator against gravity. This holding torque is provided entirely by the proportional term.
+\end{itemize}
+
+\subsubsection{Joint Velocities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/IMG-20251009-WA0021.jpg}
+    \caption{Joint Velocity (rad/s vs. sec)}
+    \label{fig:pd_joint_velocities}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Response:} The velocity profiles are very smooth. The joints quickly reach a peak negative velocity and then decelerate smoothly to zero without reversing direction or oscillating. This is a clear illustration of a well-damped, near-critically damped response.
+\end{itemize}
+
+\subsubsection{Joint Accelerations}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pddp/IMG-20251009-WA0022.jpg}
+    \caption{Joint Acceleration (rad/s² vs. sec)}
+    \label{fig:pd_joint_accelerations}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Observation:} The acceleration profile is clean, smooth, and free of noise.
+    \item \textbf{Analysis:} The initial large negative acceleration corresponds to the initial peak torque. The acceleration then becomes positive, acting to slow the joints down as they approach the target. The smoothness of this signal is a direct benefit of using direct velocity feedback for the derivative term instead of numerically differentiating the position error, which would have introduced significant high-frequency noise.
+\end{itemize}
+
+\subsection{Conclusion}
+The PD controller provides the best transient performance of the three controllers tested, delivering a fast, crisp, and well-damped response with minimal overshoot. Its ability to use high proportional gains makes it ideal for applications where speed and stability are the primary concerns. However, it shares the P-controller's limitation of being unable to eliminate steady-state error, making it less suitable for tasks that require high final positioning accuracy.
+
+
+\subsection{Introduction to Proportional-Integral-Derivative Control}
+This subsection analyzes the performance of a Proportional-Integral-Derivative (PID) controller. This controller is the culmination of the previous designs, combining all three control actions to synthesize their individual strengths: the fast response of the proportional term, the error-elimination of the integral term, and the stabilizing damping of the derivative term.
+
+\subsubsection{Simulink of Proportional-Derivative Controller}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/pidControl.png}
+    \caption{Block diagram of PID-Controller}
+    \label{fig:block_diagram_pidc}
+\end{figure}
+    The matlab function used is:
+\begin{lstlisting}[style=MatlabStyle, caption={MATLAB function for computing $\ddot{q}$}, label={lst:fcn}]
+function q_ddot = fcn(tau, q, q_dot, m1, m2, l1, l2, g)
+    q1 = q(1); q2 = q(2);
+    q1_dot = q_dot(1); q2_dot = q_dot(2);
+    
+    % M Matrix
+    M11 = (m1 + m2)*l1^2 + m2*l2^2 + 2*m2*l1*l2*cos(q2);
+    M12 = m2*l2^2 + m2*l1*l2*cos(q2);
+    M22 = m2*l2^2;
+    M = [M11, M12; M12, M22];
+    
+    % C Vector
+    h = -m2*l1*l2*sin(q2);
+    C_vec = [h*q2_dot*(2*q1_dot + q2_dot);
+             -h*q1_dot^2];
+    
+    % G Matrix
+    G1 = (m1 + m2)*g*l1*sin(q1) + m2*g*l2*sin(q1 + q2);
+    G2 = m2*g*l2*sin(q1 + q2);
+    G_vec = [G1; G2];
+    
+    %damping
+    b = 5; 
+    
+    q_ddot = M \ (tau - C_vec - G_vec - b*q_dot);
+end
+
+
+\end{lstlisting}
+
+
+
+\subsection{Quantitative Results Summary}
+Table 1 presents the final comparative summary of all four controller architectures tested.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Controller Performance Metrics}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Metric} & \textbf{P} & \textbf{PI} & \textbf{PD} & \textbf{PID} \\
+\midrule
+Settling Time         & $\approx$2 sec  & $\approx$3 sec  & $\approx$1.5 sec  & 1.5–2 sec \\
+Overshoot             & 5-8\%           & 10-15\%         & $<$5\%            & $<$5\% \\
+Steady-State Error    & $\approx$0.01 rad & $<$0.001 rad    & $\approx$0.01 rad & $<$0.001 rad \\
+Control Effort        & Moderate        & High            & Moderate          & Moderate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis of Simulation Plots}
+
+\subsubsection{Joint Angles (Position Response)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/IMG-20251009-WA0027.jpg}
+    \caption{Joint Angle Response (rad vs. sec)}
+    \label{fig:pid_joint_angles}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Optimal Response:} This plot showcases the "best of both worlds" performance. The response is fast, similar to the PD controller, but it also converges precisely to the zero-radian target without the steady-state error.
+    \item \textbf{Damping and Settling:} The derivative action provides excellent damping, resulting in a smooth convergence with minimal to no overshoot. The system settles quickly, within the 1.5 to 2-second range.
+    \item \textbf{Final Accuracy:} The integral action ensures that the final position is exact. The PID controller successfully combines the speed of the PD controller with the accuracy of the PI controller.
+\end{itemize}
+
+\subsubsection{Error Signal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/IMG-20251009-WA0029.jpg}
+    \caption{Error Signal (rad vs. sec)}
+    \label{fig:pid_error_signal}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Complete Error Elimination:} The error signal is driven smoothly and rapidly to zero. The curve resembles the fast decay of the PD controller but, crucially, it reaches and stays at zero, which is the key contribution of the integral term.
+    \item \textbf{No Oscillation:} The well-tuned gains ensure that the error converges monotonically without the oscillations seen in the PI controller's response.
+\end{itemize}
+
+\subsubsection{Control Torques}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/IMG-20251009-WA0025.jpg}
+    \caption{Control Torque (N·m vs. sec)}
+    \label{fig:pid_control_torques}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Dynamic Response:} The torque profile is very similar to the PD controller's—a strong initial torque that decays quickly. This profile is efficient, applying force when needed and backing off quickly to prevent overshoot.
+    \item \textbf{Steady-State Torque:} The torque settles at a non-zero value required to hold the manipulator against gravity. In the PID controller, this final holding torque is provided by the integral term, which allows the position error (and thus the proportional torque) to be zero.
+\end{itemize}
+
+\subsubsection{Joint Velocities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/IMG-20251009-WA0028.jpg}
+    \caption{Joint Velocity (rad/s vs. sec)}
+    \label{fig:pid_joint_velocities}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Response:} The velocity profiles are smooth and well-controlled, nearly identical to the PD controller's response. The joints accelerate quickly, reach a peak velocity, and then decelerate smoothly to a complete stop without any overshoot or reversal of direction.
+\end{itemize}
+
+\subsubsection{Joint Accelerations}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pid/IMG-20251009-WA0026.jpg}
+    \caption{Joint Acceleration (rad/s² vs. sec)}
+    \label{fig:pid_joint_accelerations}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Observation:} The acceleration profile is clean and smooth, confirming the benefit of using velocity feedback for the derivative term.
+    \item \textbf{Analysis:} The accelerations are moderate and quickly decay to zero. The smooth profile indicates a stable and efficient control action without any abrupt changes or jerky movements, which is highly desirable in robotic applications.
+\end{itemize}
+
+\subsection{Conclusion}
+The PID controller successfully integrates the strengths of the P, PI, and PD controllers to deliver a truly optimal performance. It achieves the fast settling time and excellent damping of the PD controller while simultaneously providing the zero steady-state error of the PI controller. For applications demanding both high speed and high precision, the PID controller is the superior choice, providing a robust and well-balanced solution to the control problem.
+
 
 
 \end{document}
