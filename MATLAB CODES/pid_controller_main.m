@@ -21,8 +21,8 @@ q1_fin = 0;
 q2_fin = 0;
 
 %% PID Controller Gains
-kp1 = 200;  kd1 = 200;  ki1 = 300;
-kp2 = 300;  kd2 = 200;  ki2 = 200;
+kp1 = 10;  kd1 = 10;  ki1 = 2;
+kp2 = 6;  kd2 = 6;  ki2 = 1;
 
 %% Simulation Setup
 tspan = [t0 tf];
@@ -74,4 +74,5 @@ title('Error in q2 (PID Control)');
 grid on;
 
 sgtitle('Joint Angle Errors vs Time (PID Control)');
+
 
